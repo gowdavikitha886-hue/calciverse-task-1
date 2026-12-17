@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}About Project{% endblock %}
+{% block page_title %}About Project{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="page-intro-text">Learn about this mini project, its features, and the Python concepts it demonstrates.</p>
+</section>
+
+<div class="about-hero panel">
+  <div class="about-hero-icon"><i class="fa-solid fa-calculator"></i></div>
+  <div class="about-hero-body">
+    <p class="hero-eyebrow"><i class="fa-solid fa-graduation-cap"></i> College Mini Project</p>
+    <h2 class="about-title">Interactive Calculator &amp; Unit Converter</h2>
+    <p class="about-lead">A beginner-friendly full-stack web application built with Python and Flask. It combines a basic arithmetic calculator, a unit converter, a currency converter, and a calculation history into one modern, responsive dashboard.</p>
+    <div class="about-tags">
+      <span class="tag"><i class="fa-brands fa-python"></i> Python</span>
+      <span class="tag"><i class="fa-solid fa-flask"></i> Flask</span>
+      <span class="tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+      <span class="tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+      <span class="tag"><i class="fa-brands fa-js"></i> JavaScript</span>
+    </div>
+  </div>
+</div>
+
+<div class="about-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-star"></i> Key Features</h3>
+        <p class="panel-subtitle">What this app can do</p>
+      </div>
+    </div>
+    <ul class="check-list">
+      <li><i class="fa-solid fa-circle-check"></i> Basic arithmetic: add, subtract, multiply, divide</li>
+      <li><i class="fa-solid fa-circle-check"></i> Distance conversion (km &harr; miles)</li>
+      <li><i class="fa-solid fa-circle-check"></i> Temperature conversion (°C &harr; °F)</li>
+      <li><i class="fa-solid fa-circle-check"></i> Currency conversion (INR, USD, EUR, GBP, JPY)</li>
+      <li><i class="fa-solid fa-circle-check"></i> Live exchange rates with safe fallback/demo mode</li>
+      <li><i class="fa-solid fa-circle-check"></i> Calculation history with timestamps</li>
+      <li><i class="fa-solid fa-circle-check"></i> Input validation and friendly error messages</li>
+      <li><i class="fa-solid fa-circle-check"></i> Light/dark mode, responsive layout, copy-to-clipboard</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-code"></i> Python Concepts Used</h3>
+        <p class="panel-subtitle">Fundamentals demonstrated</p>
+      </div>
+    </div>
+    <ul class="check-list">
+      <li><i class="fa-solid fa-circle-check"></i> <strong>Variables</strong> &mdash; storing inputs, rates, and results</li>
+      <li><i class="fa-solid fa-circle-check"></i> <strong>Functions</strong> &mdash; modular logic for each operation</li>
+      <li><i class="fa-solid fa-circle-check"></i> <strong>Conditional statements</strong> &mdash; if/elif/else for operation selection</li>
+      <li><i class="fa-solid fa-circle-check"></i> <strong>Loops</strong> &mdash; while loops for repeated input validation</li>
+      <li><i class="fa-solid fa-circle-check"></i> <strong>Exception handling</strong> &mdash; try/except for invalid inputs and API errors</li>
+      <li><i class="fa-solid fa-circle-check"></i> <strong>User input validation</strong> &mdash; empty/invalid/negative checks</li>
+      <li><i class="fa-solid fa-circle-check"></i> <strong>Modules</strong> &mdash; separated into calculator, converter, currency files</li>
+      <li><i class="fa-solid fa-circle-check"></i> <strong>Flask web framework</strong> &mdash; routes, templates, JSON APIs</li>
+    </ul>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title"><i class="fa-solid fa-folder-tree"></i> Project Structure</h3>
+      <p class="panel-subtitle">How the code is organized</p>
+    </div>
+  </div>
+  <div class="structure-block">
+<pre><code>interactive-calculator/
+│
+├── app.py                 # Flask app, routes, API endpoints
+├── calculator.py          # Arithmetic functions (+, -, *, /)
+├── converter.py           # Distance & temperature conversions
+├── currency.py            # Currency conversion (live + fallback demo)
+├── requirements.txt       # Python dependencies
+│
+├── templates/             # HTML templates (Jinja2)
+│   ├── base.html
+│   ├── index.html
+│   ├── calculator.html
+│   ├── unit_converter.html
+│   ├── currency_converter.html
+│   ├── history.html
+│   └── about.html
+│
+├── static/
+│   ├── css/style.css      # Modern responsive styling
+│   ├── js/script.js       # UI interactions & API calls
+│   └── images/
+│
+└── README.md              # Setup and usage instructions</code></pre>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title"><i class="fa-solid fa-rocket"></i> How to Run</h3>
+      <p class="panel-subtitle">Quick start instructions</p>
+    </div>
+  </div>
+  <div class="run-steps">
+    <div class="run-step">
+      <div class="run-step-num">1</div>
+      <div class="run-step-body">
+        <h4>Install dependencies</h4>
+        <code>pip install -r requirements.txt</code>
+      </div>
+    </div>
+    <div class="run-step">
+      <div class="run-step-num">2</div>
+      <div class="run-step-body">
+        <h4>Run the application</h4>
+        <code>python app.py</code>
+      </div>
+    </div>
+    <div class="run-step">
+      <div class="run-step-num">3</div>
+      <div class="run-step-body">
+        <h4>Open in your browser</h4>
+        <code>http://127.0.0.1:5000</code>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

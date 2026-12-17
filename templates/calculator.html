@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Basic Calculator{% endblock %}
+{% block page_title %}Basic Calculator{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="page-intro-text">Perform basic arithmetic operations with clear results, input validation, and friendly error handling.</p>
+</section>
+
+<div class="tool-layout">
+  <div class="panel tool-panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-calculator"></i> Arithmetic Calculator</h3>
+        <p class="panel-subtitle">Enter two numbers and choose an operation</p>
+      </div>
+      <span class="panel-pill"><i class="fa-solid fa-circle-check"></i> Ready</span>
+    </div>
+
+    <form id="calcForm" class="form-stack" novalidate>
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label class="form-label" for="calcA">First number</label>
+          <div class="input-wrap">
+            <span class="input-icon"><i class="fa-solid fa-hashtag"></i></span>
+            <input type="number" step="any" id="calcA" class="form-input" placeholder="e.g. 25" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="calcB">Second number</label>
+          <div class="input-wrap">
+            <span class="input-icon"><i class="fa-solid fa-hashtag"></i></span>
+            <input type="number" step="any" id="calcB" class="form-input" placeholder="e.g. 10" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Select operation</label>
+        <div class="operation-grid" id="operationGrid">
+          <button type="button" class="op-btn active" data-op="add">
+            <span class="op-symbol">+</span>
+            <span class="op-name">Addition</span>
+          </button>
+          <button type="button" class="op-btn" data-op="subtract">
+            <span class="op-symbol">−</span>
+            <span class="op-name">Subtraction</span>
+          </button>
+          <button type="button" class="op-btn" data-op="multiply">
+            <span class="op-symbol">×</span>
+            <span class="op-name">Multiplication</span>
+          </button>
+          <button type="button" class="op-btn" data-op="divide">
+            <span class="op-symbol">÷</span>
+            <span class="op-name">Division</span>
+          </button>
+        </div>
+        <input type="hidden" id="calcOperation" value="add">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="calcSubmitBtn">
+          <i class="fa-solid fa-equals"></i> Calculate
+        </button>
+        <button type="button" class="btn btn-ghost" id="calcClearBtn">
+          <i class="fa-solid fa-rotate-left"></i> Clear
+        </button>
+      </div>
+    </form>
+
+    <div class="inline-error" id="calcError" role="alert" aria-live="polite"></div>
+  </div>
+
+  <div class="panel result-panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-square-poll-vertical"></i> Result</h3>
+        <p class="panel-subtitle">Your calculation output</p>
+      </div>
+    </div>
+
+    <div class="result-display" id="calcResultDisplay">
+      <p class="result-label">Answer</p>
+      <div class="result-expression" id="calcExpression">—</div>
+      <div class="result-value" id="calcResultValue">0</div>
+      <div class="result-meta" id="calcResultMeta">Select an operation and click Calculate.</div>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" class="btn btn-soft" id="calcCopyBtn" disabled>
+        <i class="fa-regular fa-copy"></i> Copy result
+      </button>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon"><i class="fa-solid fa-lightbulb"></i></div>
+      <div>
+        <p class="tip-title">Quick tips</p>
+        <ul class="tip-list">
+          <li>Division by zero is safely handled.</li>
+          <li>Empty or invalid inputs show a friendly message.</li>
+          <li>Press <kbd>Enter</kbd> to calculate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Formula / info cards -->
+<div class="info-cards-grid">
+  <div class="info-mini-card">
+    <div class="info-mini-icon qc-purple"><i class="fa-solid fa-plus"></i></div>
+    <div><h4>Addition</h4><p>a + b</p></div>
+  </div>
+  <div class="info-mini-card">
+    <div class="info-mini-icon qc-blue"><i class="fa-solid fa-minus"></i></div>
+    <div><h4>Subtraction</h4><p>a − b</p></div>
+  </div>
+  <div class="info-mini-card">
+    <div class="info-mini-icon qc-orange"><i class="fa-solid fa-xmark"></i></div>
+    <div><h4>Multiplication</h4><p>a × b</p></div>
+  </div>
+  <div class="info-mini-card">
+    <div class="info-mini-icon qc-green"><i class="fa-solid fa-divide"></i></div>
+    <div><h4>Division</h4><p>a ÷ b (b ≠ 0)</p></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.CalcVerse && window.CalcVerse.initCalculatorPage();
+</script>
+{% endblock %}

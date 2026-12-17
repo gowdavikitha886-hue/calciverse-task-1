@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Unit Converter{% endblock %}
+{% block page_title %}Unit Converter{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="page-intro-text">Convert distance and temperature values instantly with accurate formulas and built-in input validation.</p>
+</section>
+
+<div class="tool-layout">
+  <div class="panel tool-panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-arrows-left-right"></i> Unit Converter</h3>
+        <p class="panel-subtitle">Choose a conversion type, enter a value, and convert</p>
+      </div>
+      <span class="panel-pill pill-blue"><i class="fa-solid fa-bolt"></i> Instant</span>
+    </div>
+
+    <form id="unitForm" class="form-stack" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="conversionType">Conversion type</label>
+        <div class="input-wrap">
+          <span class="input-icon"><i class="fa-solid fa-list"></i></span>
+          <select id="conversionType" class="form-input form-select">
+            <optgroup label="Distance">
+              <option value="km_to_miles">Kilometers → Miles</option>
+              <option value="miles_to_km">Miles → Kilometers</option>
+            </optgroup>
+            <optgroup label="Temperature">
+              <option value="c_to_f">Celsius → Fahrenheit</option>
+              <option value="f_to_c">Fahrenheit → Celsius</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="unitValue">Value to convert</label>
+        <div class="input-wrap">
+          <span class="input-icon" id="unitInputIcon"><i class="fa-solid fa-road"></i></span>
+          <input type="number" step="any" id="unitValue" class="form-input" placeholder="Enter a value" autocomplete="off">
+          <span class="input-suffix" id="unitInputSuffix">km</span>
+        </div>
+        <p class="form-hint" id="unitHint">Formula: Miles = Kilometers × 0.621371</p>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="unitConvertBtn">
+          <i class="fa-solid fa-rotate"></i> Convert
+        </button>
+        <button type="button" class="btn btn-secondary" id="unitSwapBtn">
+          <i class="fa-solid fa-right-left"></i> Swap direction
+        </button>
+        <button type="button" class="btn btn-ghost" id="unitClearBtn">
+          <i class="fa-solid fa-eraser"></i> Reset
+        </button>
+      </div>
+    </form>
+
+    <div class="inline-error" id="unitError" role="alert" aria-live="polite"></div>
+  </div>
+
+  <div class="panel result-panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-square-poll-vertical"></i> Conversion Result</h3>
+        <p class="panel-subtitle">Accurate and easy to read</p>
+      </div>
+    </div>
+
+    <div class="result-display" id="unitResultDisplay">
+      <p class="result-label">Converted value</p>
+      <div class="result-expression" id="unitExpression">—</div>
+      <div class="result-value" id="unitResultValue">0</div>
+      <div class="result-meta" id="unitResultMeta">Enter a value and click Convert.</div>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" class="btn btn-soft" id="unitCopyBtn" disabled>
+        <i class="fa-regular fa-copy"></i> Copy result
+      </button>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon tip-icon-blue"><i class="fa-solid fa-circle-info"></i></div>
+      <div>
+        <p class="tip-title">Notes</p>
+        <ul class="tip-list">
+          <li>Distance values must be zero or positive.</li>
+          <li>Temperature values below absolute zero are not allowed.</li>
+          <li>Use the swap button to reverse the conversion.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Conversion reference cards -->
+<div class="reference-grid">
+  <div class="reference-card" id="distance">
+    <div class="reference-card-header">
+      <div class="category-icon cat-blue"><i class="fa-solid fa-road"></i></div>
+      <div>
+        <h4>Distance Conversion</h4>
+        <p>Kilometers and miles</p>
+      </div>
+    </div>
+    <div class="formula-box">
+      <span class="formula-label">Formula</span>
+      <p class="formula-text">Miles = Kilometers × <strong>0.621371</strong></p>
+      <p class="formula-text">Kilometers = Miles ÷ <strong>0.621371</strong></p>
+    </div>
+    <div class="reference-examples">
+      <span class="example-chip">1 km = 0.621371 mi</span>
+      <span class="example-chip">5 mi = 8.04672 km</span>
+    </div>
+  </div>
+
+  <div class="reference-card" id="temperature">
+    <div class="reference-card-header">
+      <div class="category-icon cat-orange"><i class="fa-solid fa-temperature-half"></i></div>
+      <div>
+        <h4>Temperature Conversion</h4>
+        <p>Celsius and Fahrenheit</p>
+      </div>
+    </div>
+    <div class="formula-box">
+      <span class="formula-label">Formula</span>
+      <p class="formula-text">°F = (°C × <strong>9/5</strong>) + <strong>32</strong></p>
+      <p class="formula-text">°C = (°F − <strong>32</strong>) × <strong>5/9</strong></p>
+    </div>
+    <div class="reference-examples">
+      <span class="example-chip">0°C = 32°F</span>
+      <span class="example-chip">100°C = 212°F</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.CalcVerse && window.CalcVerse.initUnitConverterPage();
+</script>
+{% endblock %}

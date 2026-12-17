@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Calculation History{% endblock %}
+{% block page_title %}Calculation History{% endblock %}
+
+{% block content %}
+<section class="page-intro page-intro-row">
+  <div>
+    <p class="page-intro-text">View your recent calculations and conversions. You can reuse a result or clear your history at any time.</p>
+  </div>
+  <div class="page-intro-actions">
+    <button type="button" class="btn btn-ghost" id="refreshHistoryBtn">
+      <i class="fa-solid fa-rotate"></i> Refresh
+    </button>
+    <button type="button" class="btn btn-danger-soft" id="clearHistoryBtn" {% if not history %}disabled{% endif %}>
+      <i class="fa-solid fa-trash"></i> Clear history
+    </button>
+  </div>
+</section>
+
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</h3>
+      <p class="panel-subtitle"><span id="historyCount">{{ history|length }}</span> item(s) saved in this session</p>
+    </div>
+    <div class="history-filters">
+      <label class="filter-label" for="historyFilter">Filter:</label>
+      <select id="historyFilter" class="form-input form-select filter-select">
+        <option value="all">All</option>
+        <option value="Calculator">Calculator</option>
+        <option value="Unit Conversion">Unit Conversion</option>
+        <option value="Currency">Currency</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="history-table-wrap" id="historyTableWrap">
+    <table class="history-table" id="historyTable">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Calculation</th>
+          <th>Result</th>
+          <th>Date &amp; Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="historyTableBody">
+        {% if history %}
+          {% for item in history %}
+          <tr data-id="{{ item.id }}" data-category="{{ item.category }}">
+            <td>
+              <span class="history-type-badge {% if item.category == 'Calculator' %}badge-purple{% elif item.category == 'Unit Conversion' %}badge-blue{% else %}badge-green{% endif %}">
+                {% if item.category == 'Calculator' %}
+                  <i class="fa-solid fa-calculator"></i>
+                {% elif item.category == 'Unit Conversion' %}
+                  <i class="fa-solid fa-arrows-left-right"></i>
+                {% else %}
+                  <i class="fa-solid fa-coins"></i>
+                {% endif %}
+                {{ item.category }}
+              </span>
+            </td>
+            <td class="history-desc">{{ item.description }}</td>
+            <td class="history-result">{{ item.result }}</td>
+            <td class="history-time">{{ item.timestamp }}</td>
+            <td class="history-actions">
+              <button type="button" class="icon-btn copy-history-btn" data-result="{{ item.result }}" title="Copy result" aria-label="Copy result">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+              <button type="button" class="icon-btn icon-btn-danger delete-history-btn" data-id="{{ item.id }}" title="Delete entry" aria-label="Delete entry">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+
+    <div class="empty-state {% if history %}hidden{% endif %}" id="historyEmptyState">
+      <div class="empty-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+      <p class="empty-title">No history yet</p>
+      <p class="empty-text">Calculations and conversions you perform will show up here.</p>
+      <a href="{{ url_for('calculator_page') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-calculator"></i> Start calculating</a>
+    </div>
+  </div>
+</div>
+
+<div class="note-banner">
+  <i class="fa-solid fa-circle-info"></i>
+  <p><strong>Note:</strong> History is stored in memory for this running session (great for a demo/mini-project). Restarting the server will clear it. This keeps the project simple and beginner-friendly.</p>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.CalcVerse && window.CalcVerse.initHistoryPage();
+</script>
+{% endblock %}

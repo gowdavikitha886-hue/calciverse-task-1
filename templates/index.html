@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Welcome / Hero -->
+<section class="hero-card">
+  <div class="hero-content">
+    <p class="hero-eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> Welcome to CalcVerse</p>
+    <h2 class="hero-title">Your all-in-one <span class="gradient-text">Calculator &amp; Converter</span></h2>
+    <p class="hero-subtitle">Perform quick calculations, convert units, check currency rates, and keep track of your history &mdash; all in one beautiful, easy-to-use app.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('calculator_page') }}" class="btn btn-primary"><i class="fa-solid fa-calculator"></i> Open Calculator</a>
+      <a href="{{ url_for('unit_converter_page') }}" class="btn btn-secondary"><i class="fa-solid fa-arrows-left-right"></i> Convert Units</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-mock">
+      <div class="hero-mock-display">
+        <span class="hero-mock-expr">1,250 + 340</span>
+        <span class="hero-mock-result">1,590</span>
+      </div>
+      <div class="hero-mock-grid">
+        <span>7</span><span>8</span><span>9</span><span class="accent">÷</span>
+        <span>4</span><span>5</span><span>6</span><span class="accent">×</span>
+        <span>1</span><span>2</span><span>3</span><span class="accent">−</span>
+        <span class="wide">0</span><span>.</span><span class="accent">+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats row -->
+<section class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon stat-icon-purple"><i class="fa-solid fa-calculator"></i></div>
+    <div class="stat-info">
+      <p class="stat-value">4</p>
+      <p class="stat-label">Basic Operations</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon stat-icon-blue"><i class="fa-solid fa-ruler-combined"></i></div>
+    <div class="stat-info">
+      <p class="stat-value">4</p>
+      <p class="stat-label">Unit Conversions</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon stat-icon-green"><i class="fa-solid fa-coins"></i></div>
+    <div class="stat-info">
+      <p class="stat-value">5</p>
+      <p class="stat-label">Supported Currencies</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon stat-icon-pink"><i class="fa-solid fa-clock-rotate-left"></i></div>
+    <div class="stat-info">
+      <p class="stat-value" id="statHistoryCount">{{ history_count }}</p>
+      <p class="stat-label">Saved Calculations</p>
+    </div>
+  </div>
+</section>
+
+<!-- Quick access + Mini calculator -->
+<section class="dashboard-two-col">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-bolt"></i> Quick Access</h3>
+        <p class="panel-subtitle">Jump straight into a tool</p>
+      </div>
+    </div>
+    <div class="quick-access-grid">
+      <a href="{{ url_for('calculator_page') }}" class="quick-card">
+        <div class="quick-card-icon qc-purple"><i class="fa-solid fa-plus-minus"></i></div>
+        <div class="quick-card-body">
+          <h4>Basic Calculator</h4>
+          <p>Add, subtract, multiply &amp; divide</p>
+        </div>
+        <span class="quick-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="{{ url_for('unit_converter_page') }}#distance" class="quick-card">
+        <div class="quick-card-icon qc-blue"><i class="fa-solid fa-road"></i></div>
+        <div class="quick-card-body">
+          <h4>Distance Converter</h4>
+          <p>Kilometers &harr; Miles</p>
+        </div>
+        <span class="quick-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="{{ url_for('unit_converter_page') }}#temperature" class="quick-card">
+        <div class="quick-card-icon qc-orange"><i class="fa-solid fa-temperature-half"></i></div>
+        <div class="quick-card-body">
+          <h4>Temperature Converter</h4>
+          <p>Celsius &harr; Fahrenheit</p>
+        </div>
+        <span class="quick-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="{{ url_for('currency_converter_page') }}" class="quick-card">
+        <div class="quick-card-icon qc-green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div class="quick-card-body">
+          <h4>Currency Converter</h4>
+          <p>INR, USD, EUR, GBP, JPY</p>
+        </div>
+        <span class="quick-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-bolt-lightning"></i> Quick Calculator</h3>
+        <p class="panel-subtitle">Try a quick calculation right here</p>
+      </div>
+    </div>
+    <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc-display">
+        <div class="mini-calc-expression" id="miniCalcExpr">0</div>
+        <div class="mini-calc-result" id="miniCalcResult">0</div>
+      </div>
+      <div class="mini-calc-grid">
+        <button type="button" class="mc-btn mc-fn" data-action="clear">AC</button>
+        <button type="button" class="mc-btn mc-fn" data-action="backspace"><i class="fa-solid fa-delete-left"></i></button>
+        <button type="button" class="mc-btn mc-fn" data-action="percent">%</button>
+        <button type="button" class="mc-btn mc-op" data-value="/">÷</button>
+
+        <button type="button" class="mc-btn" data-value="7">7</button>
+        <button type="button" class="mc-btn" data-value="8">8</button>
+        <button type="button" class="mc-btn" data-value="9">9</button>
+        <button type="button" class="mc-btn mc-op" data-value="*">×</button>
+
+        <button type="button" class="mc-btn" data-value="4">4</button>
+        <button type="button" class="mc-btn" data-value="5">5</button>
+        <button type="button" class="mc-btn" data-value="6">6</button>
+        <button type="button" class="mc-btn mc-op" data-value="-">−</button>
+
+        <button type="button" class="mc-btn" data-value="1">1</button>
+        <button type="button" class="mc-btn" data-value="2">2</button>
+        <button type="button" class="mc-btn" data-value="3">3</button>
+        <button type="button" class="mc-btn mc-op" data-value="+">+</button>
+
+        <button type="button" class="mc-btn mc-zero" data-value="0">0</button>
+        <button type="button" class="mc-btn" data-value=".">.</button>
+        <button type="button" class="mc-btn mc-equals" data-action="equals">=</button>
+      </div>
+      <p class="mini-calc-note"><i class="fa-solid fa-keyboard"></i> Tip: You can also use your keyboard</p>
+    </div>
+  </div>
+</section>
+
+<!-- Categories & Recent history -->
+<section class="dashboard-two-col">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-shapes"></i> Conversion Categories</h3>
+        <p class="panel-subtitle">Everything you can convert</p>
+      </div>
+    </div>
+    <div class="category-list">
+      <div class="category-item">
+        <div class="category-icon cat-blue"><i class="fa-solid fa-road"></i></div>
+        <div class="category-body">
+          <h4>Distance</h4>
+          <p>Kilometers to Miles, Miles to Kilometers</p>
+        </div>
+        <span class="category-badge">2 types</span>
+      </div>
+      <div class="category-item">
+        <div class="category-icon cat-orange"><i class="fa-solid fa-temperature-half"></i></div>
+        <div class="category-body">
+          <h4>Temperature</h4>
+          <p>Celsius to Fahrenheit, Fahrenheit to Celsius</p>
+        </div>
+        <span class="category-badge">2 types</span>
+      </div>
+      <div class="category-item">
+        <div class="category-icon cat-green"><i class="fa-solid fa-coins"></i></div>
+        <div class="category-body">
+          <h4>Currency</h4>
+          <p>INR, USD, EUR, GBP, JPY with live rates</p>
+        </div>
+        <span class="category-badge">5 currencies</span>
+      </div>
+      <div class="category-item">
+        <div class="category-icon cat-purple"><i class="fa-solid fa-plus-minus"></i></div>
+        <div class="category-body">
+          <h4>Arithmetic</h4>
+          <p>Addition, subtraction, multiplication, division</p>
+        </div>
+        <span class="category-badge">4 ops</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Calculations</h3>
+        <p class="panel-subtitle">Your latest results</p>
+      </div>
+      <a href="{{ url_for('history_page') }}" class="panel-link">View all <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="recent-list" id="recentList">
+      {% if recent_history %}
+        {% for item in recent_history %}
+        <div class="recent-item">
+          <div class="recent-item-icon">
+            {% if item.category == 'Calculator' %}
+              <i class="fa-solid fa-calculator"></i>
+            {% elif item.category == 'Unit Conversion' %}
+              <i class="fa-solid fa-arrows-left-right"></i>
+            {% else %}
+              <i class="fa-solid fa-coins"></i>
+            {% endif %}
+          </div>
+          <div class="recent-item-body">
+            <p class="recent-item-desc">{{ item.description }}</p>
+            <p class="recent-item-meta">{{ item.category }} &bull; {{ item.timestamp }}</p>
+          </div>
+          <div class="recent-item-result">{{ item.result }}</div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state small">
+          <div class="empty-icon"><i class="fa-solid fa-clock"></i></div>
+          <p class="empty-title">No calculations yet</p>
+          <p class="empty-text">Your recent calculations will appear here.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

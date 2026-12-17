@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Calculator & Unit Converter - A modern Python Flask mini project">
+  <title>{% block title %}CalcVerse{% endblock %} | Interactive Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <!-- Mobile sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-calculator"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">CalcVerse</span>
+          <span class="brand-tag">Smart Calculator</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <p class="nav-section-label">MENU</p>
+        <a href="{{ url_for('index') }}" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+          <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="{{ url_for('calculator_page') }}" class="nav-link {% if active_page == 'calculator' %}active{% endif %}">
+          <span class="nav-icon"><i class="fa-solid fa-calculator"></i></span>
+          <span class="nav-label">Basic Calculator</span>
+        </a>
+        <a href="{{ url_for('unit_converter_page') }}" class="nav-link {% if active_page == 'unit' %}active{% endif %}">
+          <span class="nav-icon"><i class="fa-solid fa-arrows-left-right"></i></span>
+          <span class="nav-label">Unit Converter</span>
+        </a>
+        <a href="{{ url_for('currency_converter_page') }}" class="nav-link {% if active_page == 'currency' %}active{% endif %}">
+          <span class="nav-icon"><i class="fa-solid fa-coins"></i></span>
+          <span class="nav-label">Currency Converter</span>
+        </a>
+        <a href="{{ url_for('history_page') }}" class="nav-link {% if active_page == 'history' %}active{% endif %}">
+          <span class="nav-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+          <span class="nav-label">Calculation History</span>
+        </a>
+        <a href="{{ url_for('about_page') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">
+          <span class="nav-icon"><i class="fa-solid fa-circle-info"></i></span>
+          <span class="nav-label">About Project</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-card">
+          <div class="sidebar-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <p class="sidebar-card-title">Mini Project</p>
+            <p class="sidebar-card-text">Python + Flask</p>
+          </div>
+        </div>
+        <p class="sidebar-version">v1.0.0 &bull; 2026</p>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main-wrap">
+      <!-- Top header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-heading">
+            <p class="page-breadcrumb"><i class="fa-solid fa-sparkles"></i> CalcVerse</p>
+            <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbarDate">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="topbarDateText"></span>
+          </div>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+            <span class="theme-toggle-icon theme-icon-sun"><i class="fa-solid fa-sun"></i></span>
+            <span class="theme-toggle-icon theme-icon-moon"><i class="fa-solid fa-moon"></i></span>
+            <span class="theme-toggle-knob"></span>
+          </button>
+          <div class="topbar-avatar" title="Student Project">
+            <i class="fa-solid fa-user"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="main-content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer">
+        <p>Built with <span class="footer-heart"><i class="fa-solid fa-heart"></i></span> using Python &amp; Flask &bull; Interactive Calculator &amp; Unit Converter</p>
+        <p class="footer-right">Interncircle Task 1</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Currency Converter{% endblock %}
+{% block page_title %}Currency Converter{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="page-intro-text">Convert between popular currencies. The app uses live exchange rates when available and clearly labels fallback/demo rates when offline.</p>
+</section>
+
+<div class="tool-layout">
+  <div class="panel tool-panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-coins"></i> Currency Converter</h3>
+        <p class="panel-subtitle">Real-time conversion with transparent rate source</p>
+      </div>
+      <span class="panel-pill pill-green" id="rateModePill"><i class="fa-solid fa-signal"></i> Live when available</span>
+    </div>
+
+    <form id="currencyForm" class="form-stack" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="currencyAmount">Amount</label>
+        <div class="input-wrap">
+          <span class="input-icon"><i class="fa-solid fa-money-bill-wave"></i></span>
+          <input type="number" step="any" min="0" id="currencyAmount" class="form-input" placeholder="e.g. 1000" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="currency-select-row">
+        <div class="form-group">
+          <label class="form-label" for="fromCurrency">From</label>
+          <div class="input-wrap">
+            <span class="input-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+            <select id="fromCurrency" class="form-input form-select">
+              {% for c in currencies %}
+              <option value="{{ c }}" {% if c == 'INR' %}selected{% endif %}>{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="swap-btn-wrap">
+          <button type="button" class="swap-circle-btn" id="currencySwapBtn" aria-label="Swap currencies" title="Swap currencies">
+            <i class="fa-solid fa-right-left"></i>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="toCurrency">To</label>
+          <div class="input-wrap">
+            <span class="input-icon"><i class="fa-solid fa-arrow-right-to-bracket"></i></span>
+            <select id="toCurrency" class="form-input form-select">
+              {% for c in currencies %}
+              <option value="{{ c }}" {% if c == 'USD' %}selected{% endif %}>{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="currencyConvertBtn">
+          <span class="btn-label"><i class="fa-solid fa-rotate"></i> Convert</span>
+          <span class="btn-loading"><span class="spinner"></span> Fetching rate...</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="currencyClearBtn">
+          <i class="fa-solid fa-eraser"></i> Reset
+        </button>
+      </div>
+    </form>
+
+    <div class="inline-error" id="currencyError" role="alert" aria-live="polite"></div>
+  </div>
+
+  <div class="panel result-panel">
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title"><i class="fa-solid fa-square-poll-vertical"></i> Conversion Result</h3>
+        <p class="panel-subtitle">Converted amount and rate details</p>
+      </div>
+    </div>
+
+    <div class="result-display" id="currencyResultDisplay">
+      <p class="result-label">Converted amount</p>
+      <div class="result-expression" id="currencyExpression">—</div>
+      <div class="result-value" id="currencyResultValue">0</div>
+      <div class="result-meta" id="currencyResultMeta">Enter an amount and click Convert.</div>
+    </div>
+
+    <div class="rate-details" id="rateDetails">
+      <div class="rate-detail-row">
+        <span class="rate-detail-label"><i class="fa-solid fa-chart-line"></i> Exchange rate</span>
+        <span class="rate-detail-value" id="rateValue">—</span>
+      </div>
+      <div class="rate-detail-row">
+        <span class="rate-detail-label"><i class="fa-solid fa-clock"></i> Last updated</span>
+        <span class="rate-detail-value" id="rateUpdated">—</span>
+      </div>
+      <div class="rate-detail-row">
+        <span class="rate-detail-label"><i class="fa-solid fa-database"></i> Source</span>
+        <span class="rate-detail-value" id="rateSource">—</span>
+      </div>
+    </div>
+
+    <div class="rate-mode-banner" id="rateModeBanner">
+      <i class="fa-solid fa-circle-info"></i>
+      <span id="rateModeText">Rates will be fetched when you convert. If the live API is unavailable, a clearly labelled demo/fallback rate will be used.</span>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" class="btn btn-soft" id="currencyCopyBtn" disabled>
+        <i class="fa-regular fa-copy"></i> Copy result
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Supported currencies -->
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title"><i class="fa-solid fa-globe"></i> Supported Currencies</h3>
+      <p class="panel-subtitle">Currencies available in this converter</p>
+    </div>
+  </div>
+  <div class="currency-cards-grid">
+    <div class="currency-card">
+      <div class="currency-flag">🇮🇳</div>
+      <div class="currency-card-body">
+        <h4>INR</h4>
+        <p>Indian Rupee</p>
+      </div>
+    </div>
+    <div class="currency-card">
+      <div class="currency-flag">🇺🇸</div>
+      <div class="currency-card-body">
+        <h4>USD</h4>
+        <p>US Dollar</p>
+      </div>
+    </div>
+    <div class="currency-card">
+      <div class="currency-flag">🇪🇺</div>
+      <div class="currency-card-body">
+        <h4>EUR</h4>
+        <p>Euro</p>
+      </div>
+    </div>
+    <div class="currency-card">
+      <div class="currency-flag">🇬🇧</div>
+      <div class="currency-card-body">
+        <h4>GBP</h4>
+        <p>British Pound</p>
+      </div>
+    </div>
+    <div class="currency-card">
+      <div class="currency-flag">🇯🇵</div>
+      <div class="currency-card-body">
+        <h4>JPY</h4>
+        <p>Japanese Yen</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.CalcVerse && window.CalcVerse.initCurrencyPage();
+</script>
+{% endblock %}
